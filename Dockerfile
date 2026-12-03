@@ -15,7 +15,8 @@ ENV JIRA_PROJECT="SUNET"
 ENV MAX_CLOSED_AGE="30d"
 ENV SSH_PRIVATE_KEY_LOCATION="/root/.ssh/server_key"
 ENV GIT_SSH_COMMAND="ssh -i $SSH_PRIVATE_KEY_LOCATION -o IdentitiesOnly=yes"
-ENV CERTNAME="sunet.se"
+ENV SSL_CERT="/etc/ssl/certs/sunet.se.crt"
+ENV SSL_CERT_KEY="/etc/ssl/private/sunet.se.key"
 
 # Install needed software
 

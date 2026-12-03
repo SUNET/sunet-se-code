@@ -63,9 +63,10 @@ Optional variables:
   number of days ago. Default "30d".
 - SSH_PRIVATE_KEY_LOCATION: location in the container of the ssh public key to pull the content repo from github
   Default "/root/.ssh/server_key"
-- CERTNAME: Name of the TLS certificate and key, so NGINX will try to find them at
-  `/etc/ssl/certs/${CERTNAME}.crt` and `/etc/ssl/private/${CERTNAME}.key`.
-  Default: sunet.se
+- SSL_CERT: File location of the TLS certificate, passed to `ssl_certificate` in nginx.conf
+  Default: /etc/ssl/certs/sunet.se.crt
+- SSL_CERT_KEY: File location of the TLS certificate key, passed to `ssl_certificate_key` in nginx.conf
+  Default: /etc/ssl/private/sunet.se.key
 
 Also, since the sunet content repo is private at github, we need to mount the ssh keys
 on the container. We mount the directory rw since we will want to add github to known_hosts.

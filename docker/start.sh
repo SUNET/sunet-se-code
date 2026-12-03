@@ -55,8 +55,12 @@ if [ -z "$MAX_CLOSED_AGE" ]; then
   export MAX_CLOSED_AGE="30d"
 fi
 
-if [ -z "$CERTNAME" ]; then
-   export CERTNAME="sunet.se"
+if [ -z "$SSL_CERT" ]; then
+   export SSL_CERT="/etc/ssl/certs/sunet.se.crt"
+fi
+
+if [ -z "$SSL_CERT_KEY" ]; then
+   export SSL_CERT_KEY="/etc/ssl/private/sunet.se.key"
 fi
 
 ssh-keyscan -t rsa github.com >> /root/.ssh/known_hosts
@@ -67,7 +71,7 @@ git config --global --add safe.directory /opt/sunet-se/sunet-se-content
 
 cd /opt/sunet-se && source venv/bin/activate && make pristine
 
-envsubst '$SERVER_NAME $CERTNAME' < /opt/templates/nginx.conf > /usr/local/openresty/nginx/conf/nginx.conf
+envsubst '$SERVER_NAME $SSL_CERT $SSL_CERT_KEY' < /opt/templates/nginx.conf > /usr/local/openresty/nginx/conf/nginx.conf
 
 envsubst '$GIT_BRANCH $SSH_PRIVATE_KEY_LOCATION' < /opt/templates/update_site.sh > /usr/local/bin/update_site.sh
 chmod 755 /usr/local/bin/update_site.sh
