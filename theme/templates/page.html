@@ -36,7 +36,12 @@
       {% include 'service.html' %}
     {% endif %}
   {% elif ns.section == 'projekt' %}
-    {% include 'projekt.html' %}
+    {% if ns.subsection == 'none' %}
+      {% include 'projekt-list-script.html' %}
+      {% include 'projekt-front.html' %}
+    {% else %}
+      {% include 'projekt.html' %}
+    {% endif %}
   {% elif ns.section == 'om-sunet' %}
     {% if ns.subsection == 'aktuellt' %}
       {% if ns.subsubsection == 'none' %}
