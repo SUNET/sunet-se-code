@@ -1,7 +1,7 @@
 FROM debian:bookworm
 
 ENV DEBIAN_FRONTEND noninteractive
-ENV NGINX_VERSION 1.31.9
+ARG OPENRESTY_VERSION=1.31.9.1
 
 # optional
 ENV SERVER_NAME="sunet.se"
@@ -29,7 +29,7 @@ RUN echo "deb http://openresty.org/package/debian bookworm openresty" \
     | tee /etc/apt/sources.list.d/openresty.list
 
 RUN apt-get -y update && \
-    apt-get -y install --no-install-recommends openresty && \
+    apt-get -y install --no-install-recommends "openresty=${OPENRESTY_VERSION}-*" && \
     rm -rf /var/lib/apt/lists/*
 
 RUN mkdir /opt/sunet-se
