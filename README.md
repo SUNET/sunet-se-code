@@ -136,10 +136,18 @@ Open obsidian, and look for "open folder as vault" (from "open another vault"),
 and in the resulting dialog select the cloned *content* repo.
 
 Go to the obsidian settings, and under "community plugins" click on "Sunet
-plugin". Here we have to enter the URL for the `refresh-content` endpoint of
-the staging server (e.g. `https://staging.sunet.se/refresh-content`), and the
-username and password that have been set in the staging server as
-REFRESH_USERNAME and REFRESH_PASSWORD.
+plugin". Here we have to enter the URLs for the `refresh-content` endpoint of
+the staging servers in "Staging URLs", and of the production servers in
+"Production URLs", one URL per line (e.g.
+`https://staging.sunet.se/refresh-content`), and the username and password
+that have been set in the servers as REFRESH_USERNAME and REFRESH_PASSWORD.
+
+When staging or production runs more than one backend behind a load balancer,
+enter one URL per backend. Each URL has to reach its backend directly, since a
+request to the public hostname only refreshes the backend that the load
+balancer happens to choose. All the backends have to share the same
+REFRESH_USERNAME and REFRESH_PASSWORD. After each refresh, the plugin reports
+how many backends were refreshed, and lists the ones that failed.
 
 To use a development git branch for the content, e.g. the `test-dev` branch we
 created above, add it in the settings, in "Staging Git Branch". The `staging`
