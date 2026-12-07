@@ -22,7 +22,7 @@
             <span class="date-label">
               {% trans %}Problem start:{% endtrans %}
             </span>
-            {{ ticket['fields']['created'] }}
+            {{ ticket['fields']['created']|ticket_datetime }}
           </span>
         {% endif %}
         {% if 'customfield_10404' in ticket['fields'] %}
@@ -30,7 +30,7 @@
             <span class="date-label">
               {% trans %}Next action:{% endtrans %}
             </span>
-            {{ ticket['fields']['customfield_10404'] }}
+            {{ ticket['fields']['customfield_10404']|ticket_date }}
           </span>
         {% endif %}
       </div>

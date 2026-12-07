@@ -31,6 +31,7 @@ JINJA_ENVIRONMENT = {
 }
 sys.path.append('jinja2_filters')
 from format_date import format_date
+from ticket_dates import ticket_date, ticket_datetime, ticket_datetime_pair
 
 def truncate_words(s, num_words=55, end='[&hellip;]'):
     words = s.split()
@@ -41,6 +42,9 @@ def truncate_words(s, num_words=55, end='[&hellip;]'):
 JINJA_FILTERS = {
     'truncate_words': truncate_words,
     'format_date': format_date,
+    'ticket_date': ticket_date,
+    'ticket_datetime': ticket_datetime,
+    'ticket_datetime_pair': ticket_datetime_pair,
 }
 
 THEME_STATIC_PATHS = ['static', 'assets']

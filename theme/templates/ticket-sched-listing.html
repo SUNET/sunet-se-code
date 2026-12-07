@@ -22,13 +22,13 @@
             <span class="date-label">
               {% trans %}Maintenance start:{% endtrans %}
             </span>
-            {{ ticket['fields']['customfield_11603'].split('/')[0] }}
+            {{ ticket['fields']['customfield_11603'].split('/')[0]|ticket_datetime }}
           </span>
           <span class="end-date">
             <span class="date-label">
               {% trans %}Maintenance end:{% endtrans %}
             </span>
-            {{ ticket['fields']['customfield_11603'].split('/')[1] }}
+            {{ ticket['fields']['customfield_11603'].split('/')[1]|ticket_datetime }}
           </span>
         {% endif %}
       </div>

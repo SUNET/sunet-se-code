@@ -40,14 +40,14 @@
           {% trans %}Ticket opened:{% endtrans %}
         </dt>
         <dd>
-          {{ ticket['fields']['created'] }}
+          {{ ticket['fields']['created']|ticket_datetime }}
         </dd>
         {% if 'resolutiondate' in ticket['fields'] and ticket['fields']['resolutiondate'] %}
           <dt>
             {% trans %}Ticket closed:{% endtrans %}
           </dt>
           <dd>
-            {{ ticket['fields']['resolutiondate'] }}
+            {{ ticket['fields']['resolutiondate']|ticket_datetime }}
           </dd>
         {% endif %}
         {% if ticket['fields']['issuetype']['name'].strip() == "Scheduled" and 'customfield_11603' in ticket['fields'] and ticket['fields']['customfield_11603'] %}
@@ -55,7 +55,7 @@
             {% trans %}Maintenance:{% endtrans %}
           </dt>
           <dd>
-            {{ ticket['fields']['customfield_11603'] }}
+            {{ ticket['fields']['customfield_11603']|ticket_datetime_pair }}
           </dd>
         {% endif %}
         {% if ticket['fields']['issuetype']['name'].strip() == "Unscheduled" and 'customfield_11604' in ticket['fields'] and ticket['fields']['customfield_11604'] %}
@@ -63,7 +63,7 @@
             {% trans %}Problem start / end:{% endtrans %}
           </dt>
           <dd>
-            {{ ticket['fields']['customfield_11604'] }}
+            {{ ticket['fields']['customfield_11604']|ticket_datetime_pair }}
           </dd>
         {% endif %}
         {% if ticket['fields']['issuetype']['name'].strip() == "Scheduled" and 'customfield_10402' in ticket['fields'] and ticket['fields']['customfield_10402'] %}
@@ -80,7 +80,7 @@
           </dt>
           <dd>
             {% for pair in ticket['fields']['customfield_11601'] %}
-            <div>{{ pair }}</div>
+            <div>{{ pair|ticket_datetime_pair }}</div>
             {% endfor %}
           </dd>
         {% endif %}
@@ -140,7 +140,7 @@
         <p><strong>{% trans %}Updates:{% endtrans %}</strong></p>
         {% for comment in ticket['fields']['comment']['comments'] %}
           <div class="ticket-detail-update">
-            <span class="ticket-update-date">{{ comment['created'] }}</span><br/>
+            <span class="ticket-update-date">{{ comment['created']|ticket_datetime }}</span><br/>
             <pre>{{ comment['body'] }}</pre>
           </div>
         {% endfor %}
