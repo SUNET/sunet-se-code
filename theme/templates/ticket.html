@@ -109,9 +109,7 @@
             {% trans %}Description:{% endtrans %}
           </dt>
           <dd>
-            <pre>
-            {{ ticket['fields']['description'] }}
-            </pre> 
+            <pre>{{ ticket['fields']['description'] }}</pre>
           </dd>
         {% endif %}
         {% if 'customfield_11802' in ticket['fields'] and ticket['fields']['customfield_11802'] %}
@@ -119,9 +117,7 @@
             {% trans %}Impact:{% endtrans %}
           </dt>
           <dd>
-            <pre>
-            {{ ticket['fields']['customfield_11802'] }}
-            </pre>
+            <pre>{{ ticket['fields']['customfield_11802'] }}</pre>
           </dd>
         {% endif %}
         {% if 'customfield_10403' in ticket['fields'] and ticket['fields']['customfield_10403'] %}
@@ -129,9 +125,7 @@
             {% trans %}Final ticket report:{% endtrans %}
           </dt>
           <dd>
-            <pre>
-            {{ ticket['fields']['customfield_10403'] }}
-            </pre>
+            <pre>{{ ticket['fields']['customfield_10403'] }}</pre>
           </dd>
         {% endif %}
 
