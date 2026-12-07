@@ -1,9 +1,6 @@
+  <div class="service">
 {% if page.contact in ES_PEOPLE %}
   {% set person = ES_PEOPLE[page.contact] %}
-{% else %}
-  {% set person = {'title': gettext('Unknown'), 'role': gettext('Unknown'), 'email': '', 'phone': ''} %}
-{% endif %}
-  <div class="service">
     <div class="meta-contact">
       <h2>{{ person['title'] }}</h2>
       <span class="meta-contact--title">{{ person['role'][LANG] }}</span>
@@ -14,4 +11,5 @@
         <a class="meta-contact--phone" href="tel: {{ person['phone'] }}">{{ person['phone'] }}</a>
       </div>
     </div>
+{% endif %}
   </div>
