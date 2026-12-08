@@ -1,6 +1,6 @@
 PY?=
 PELICAN?=pelican
-PELICANOPTS=
+PELICANOPTS=--fatal errors
 
 BASEDIR=$(CURDIR)
 INPUTDIR=$(BASEDIR)/sunet-se-content
@@ -71,11 +71,15 @@ publish:
 	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(PUBLISHCONF)" $(PELICANOPTS)
 
 pristine:
-	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
-	mkdir -p "$(STATICDST)"
-	cp -R "$(STATICSRC)" "$(STATICDST)"
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+	set -e; \
+	new="releases/$$(date +%s%N)"; \
+	mkdir -p "$(BASEDIR)/$$new/static"; \
+	cp -R "$(STATICSRC)" "$(BASEDIR)/$$new/static"; \
+	"$(PELICAN)" "$(INPUTDIR)" -o "$(BASEDIR)/$$new" -s "$(CONFFILE)" $(PELICANOPTS); \
+	ln -sfn "$$new" "$(BASEDIR)/output.tmp"; \
+	[ -L "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"; \
+	mv -T "$(BASEDIR)/output.tmp" "$(OUTPUTDIR)"; \
+	cd "$(BASEDIR)/releases"; \
+	ls -d [0-9]* | head -n -5 | xargs -r rm -rf
 
-
-
-.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish 
+.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish pristine
