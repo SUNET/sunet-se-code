@@ -71,6 +71,22 @@ git config --global --add safe.directory /opt/sunet-se/sunet-se-content
 
 cd /opt/sunet-se && source venv/bin/activate
 
+JIRA_VARS='$JIRA_BASEURL $JIRA_USERNAME $JIRA_PASSWORD $JIRA_TICKETS_OUTPUT $JIRA_PROJECT $MAX_CLOSED_AGE'
+envsubst "$JIRA_VARS" < /opt/templates/get-jira-issues.sh > /usr/local/bin/get-jira-issues.sh
+chmod 755 /usr/local/bin/get-jira-issues.sh
+
+# Fetch the JIRA tickets before the first build, so that it already shows them.
+# The site must start also when JIRA does not answer, so a failure here is not fatal.
+if ! timeout 300 /usr/local/bin/get-jira-issues.sh; then
+  echo "WARNING: could not fetch the JIRA tickets, the site starts without them." >&2
+  echo "They will appear the next time update_issues.sh runs." >&2
+  # A fetch that fails half way can leave a broken file, and the build would fail on it.
+  tickets_file="$JIRA_TICKETS_OUTPUT/tickets.json"
+  if [ ! -s "$tickets_file" ] || ! jq -e 'type == "array"' "$tickets_file" > /dev/null 2>&1; then
+    rm -f "$tickets_file"
+  fi
+fi
+
 # Without a first build there is no site to serve, so do not start nginx.
 build_log="/tmp/first_build.log"
 make pristine > "$build_log" 2>&1
@@ -92,10 +108,6 @@ envsubst '$SERVER_NAME $SSL_CERT $SSL_CERT_KEY' < /opt/templates/nginx.conf > /u
 
 envsubst '$GIT_BRANCH $SSH_PRIVATE_KEY_LOCATION' < /opt/templates/update_site.sh > /usr/local/bin/update_site.sh
 chmod 755 /usr/local/bin/update_site.sh
-
-JIRA_VARS='$JIRA_BASEURL $JIRA_USERNAME $JIRA_PASSWORD $JIRA_TICKETS_OUTPUT $JIRA_PROJECT $MAX_CLOSED_AGE'
-envsubst "$JIRA_VARS" < /opt/templates/get-jira-issues.sh > /usr/local/bin/get-jira-issues.sh
-chmod 755 /usr/local/bin/get-jira-issues.sh
 
 HASHED_REFRESH_PASSWORD="$(openssl passwd -apr1 "$REFRESH_PASSWORD")"
 export HASHED_REFRESH_PASSWORD
