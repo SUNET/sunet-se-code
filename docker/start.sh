@@ -69,7 +69,24 @@ git clone --branch $GIT_BRANCH --depth 1 $GITHUB_CONTENT_REPO /opt/sunet-se/sune
 
 git config --global --add safe.directory /opt/sunet-se/sunet-se-content
 
-cd /opt/sunet-se && source venv/bin/activate && make pristine
+cd /opt/sunet-se && source venv/bin/activate
+
+# Without a first build there is no site to serve, so do not start nginx.
+build_log="/tmp/first_build.log"
+make pristine > "$build_log" 2>&1
+build_status=$?
+cat "$build_log"
+if [ "$build_status" -ne 0 ]; then
+  {
+    echo ""
+    echo "ERROR: the initial build of the site failed, so the container will not start."
+    echo "It is usually an error in the content: branch '$GIT_BRANCH' of $GITHUB_CONTENT_REPO"
+    echo "The last lines of the output of 'make pristine' were:"
+    echo ""
+    tail -n 30 "$build_log" | sed 's/^/    /'
+  } >&2
+  exit 1
+fi
 
 envsubst '$SERVER_NAME $SSL_CERT $SSL_CERT_KEY' < /opt/templates/nginx.conf > /usr/local/openresty/nginx/conf/nginx.conf
 
