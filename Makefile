@@ -80,6 +80,6 @@ pristine:
 	[ -L "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"; \
 	mv -T "$(BASEDIR)/output.tmp" "$(OUTPUTDIR)"; \
 	cd "$(BASEDIR)/releases"; \
-	ls -d [0-9]* | head -n -5 | xargs -r rm -rf
+	ls -d [0-9]* | head -n -2 | xargs -r rm -rf
 
 .PHONY: html help clean regenerate serve serve-global devserver devserver-global publish pristine
